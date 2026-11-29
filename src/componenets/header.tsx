@@ -10,7 +10,7 @@ interface HeaderProps {
 }
 
 const Header: React.FunctionComponent<HeaderProps> = ({
-  shopName = "Raheem Store",
+  shopName = "Raheem Stores",
   isSidebarOpen = false,
   onToggleSidebar,
 }) => {
