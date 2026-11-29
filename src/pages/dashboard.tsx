@@ -155,7 +155,7 @@ const INITIAL_ALERTS: LowStockAlertRow[] = [
                         </td>
                         <td className="py-3 px-4 text-right">
                           {row.stockLeft === 0 ? (
-                            <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#A4442E] text-[#FFFFFF]">
+                            <span className="inline-block items-center text-center px-3 py-0.5 rounded-full text-[11px] font-medium bg-[#A4442E] text-[#FFFFFF]">
                               Out of Stock
                             </span>
                           ) : (

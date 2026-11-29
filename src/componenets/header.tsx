@@ -61,7 +61,7 @@ const Header: React.FunctionComponent<HeaderProps> = ({
 
         <Link
           to="/"
-          className="text-[35px] sm:text-[24px] tracking-[-0.01em] no-underline select-none text-[#C8932F] mx-9"
+          className="text-[28px] xl:text-[32px] tracking-[-0.01em] no-underline select-none text-[#C8932F] mx-9"
           style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
         >
           {shopName}
