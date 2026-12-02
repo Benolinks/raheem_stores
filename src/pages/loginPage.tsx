@@ -1,12 +1,14 @@
-
-
+import api from "../services/authAxios";
+import axios from "axios";
 import React, { useEffect, useRef, useState } from "react";
+
+
 
 const LoginPage: React.FC = () => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [hasError, setHasError] = useState<boolean>(false);
+  const [hasError, setHasError] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [forgotOpen, setForgotOpen] = useState<boolean>(false);
 
@@ -20,20 +22,37 @@ const LoginPage: React.FC = () => {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit =  async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!username.trim() || !password.trim()) {
-      setHasError(true);
-      return;
-    }
-    setHasError(false);
-    setLoading(true);
-    timerRef.current = window.setTimeout(() => {
-      setLoading(false);
-      if (username.trim().toLowerCase() === "wrong") {
-        setHasError(true);
+
+    
+    try {
+      
+
+      
+    await api.get("/sanctum/csrf-cookie");
+
+   
+
+      const response = await api.post('/login', {
+        username,
+        password,
+      })
+
+      if (response.status ===201) {
+console.log("welome")
       }
-    }, 1200);
+  
+
+  
+      
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        setHasError("invalid credentials")
+      }
+    }
+
+   
   };
 
   return (
@@ -71,7 +90,7 @@ const LoginPage: React.FC = () => {
               value={username}
               onChange={(e) => {
                 setUsername(e.target.value);
-                if (hasError) setHasError(false);
+                
               }}
               placeholder="Enter username"
               className={`w-full min-h-[44px] p-3 bg-[#FFFFFF] border rounded-[8px] text-[14px] text-[#17201B] focus:outline-none focus:border-[#C8932F] focus:ring-2 focus:ring-[#C8932F]/25 ${
@@ -94,7 +113,7 @@ const LoginPage: React.FC = () => {
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
-                  if (hasError) setHasError(false);
+                
                 }}
                 placeholder="Enter password"
                 className={`w-full min-h-[44px] p-3 pr-11 bg-[#FFFFFF] border rounded-[8px] text-[14px] text-[#17201B] focus:outline-none focus:border-[#C8932F] focus:ring-2 focus:ring-[#C8932F]/25 ${
